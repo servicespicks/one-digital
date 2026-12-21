@@ -108,7 +108,7 @@ $("productForm").addEventListener("submit",async e=>{
   const payload={
     title:$("productTitle").value.trim(),category_slug:$("productCategory").value,
     price:Number($("productPrice").value),original_price:$("productOriginalPrice").value===""?null:Number($("productOriginalPrice").value),
-    image:image||null,short_desc:$("productShort").value,full_desc:$("productFull").value,
+    image:image||null,short_desc:$("productShort").value,full_desc:$("productFull").value,video_embed:$("productVideo").value,
     sort_order:Number($("productSort").value)||0,is_active:$("productActive").checked,updated_at:new Date().toISOString()
   };
   const result=id?await db.from("od_products").update(payload).eq("id",id):await db.from("od_products").insert(payload);
@@ -121,7 +121,7 @@ $("productRows").addEventListener("click",async e=>{
     const p=products.find(x=>x.id===edit.dataset.productEdit);
     $("productId").value=p.id;$("productTitle").value=p.title;$("productCategory").value=p.category_slug;
     $("productPrice").value=p.price;$("productOriginalPrice").value=p.original_price??"";
-    $("productImage").value=p.image||"";$("productShort").value=p.short_desc||"";$("productFull").value=p.full_desc||"";
+    $("productImage").value=p.image||"";$("productShort").value=p.short_desc||"";$("productFull").value=p.full_desc||"";$("productVideo").value=p.video_embed||"";
     $("productSort").value=p.sort_order;$("productActive").checked=p.is_active;show("productForm");window.scrollTo({top:$("productForm").offsetTop-20,behavior:"smooth"});
   }
   if(del){const p=products.find(x=>x.id===del.dataset.productDelete);if(!confirm(`“${p.title}” Product মুছবেন?`))return;const {error}=await db.from("od_products").delete().eq("id",p.id);if(error)return message(error.message,"danger");await loadAll();}
