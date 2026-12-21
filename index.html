@@ -539,33 +539,249 @@
 
     <!-- Bootstrap & JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const SUPABASE_URL = "https://obivywhxvksxgwugodvm.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_Qme-PxsDCT0VEsGEIDij_A_zzssYIjm";
-        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        let categories = [];
-        let courses = [];
         // আপনার হোয়াটসঅ্যাপ নম্বর (কান্ট্রি কোড সহ):
         const WHATSAPP_NUMBER = "8801733054857"; 
 
         // ১৪টি সম্পূর্ণ প্রোডাক্ট ডাটাবেজ
-        // Catalogue is loaded from the One Digital admin database.
-        let activeCategory = 'all';
+        const courses = [
+            {
+                id: 1,
+                title: "ChatGPT Premium 1 Month (Shared)",
+                category: "ai",
+                price: 70,
+                originalPrice: 70,
+                image: "assets/chatgpt-go.svg",
+                shortDesc: "ChatGPT Premium shared access-এর ১ মাসের প্যাকেজ।",
+                fullDesc: "<p>ChatGPT Premium shared access-এর ১ মাসের প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 2,
+                title: "ChatGPT Go 1 Device (1 Month)",
+                category: "ai",
+                price: 330,
+                originalPrice: 330,
+                image: "assets/chatgpt-go.svg",
+                shortDesc: "১ মাসের জন্য ১টি ডিভাইসে ChatGPT Go।",
+                fullDesc: "<p>১ মাসের জন্য ১টি ডিভাইসে ChatGPT Go। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 3,
+                title: "ChatGPT Plus 1 Device (1 Month)",
+                category: "ai",
+                price: 540,
+                originalPrice: 540,
+                image: "assets/chatgpt%20plus.jpg",
+                shortDesc: "১ মাসের জন্য ১টি ডিভাইসে ChatGPT Plus।",
+                fullDesc: "<p>১ মাসের জন্য ১টি ডিভাইসে ChatGPT Plus। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 4,
+                title: "ChatGPT Go Full Account (1 Month)",
+                category: "ai",
+                price: 690,
+                originalPrice: 690,
+                image: "assets/chatgpt-go.svg",
+                shortDesc: "১ মাসের ChatGPT Go Full Account প্যাকেজ।",
+                fullDesc: "<p>১ মাসের ChatGPT Go Full Account প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 5,
+                title: "ChatGPT Plus Private (1 Month)",
+                category: "ai",
+                price: 1550,
+                originalPrice: 1550,
+                image: "assets/chatgpt%20pro.png",
+                shortDesc: "১ মাসের ChatGPT Plus Private প্যাকেজ।",
+                fullDesc: "<p>১ মাসের ChatGPT Plus Private প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 6,
+                title: "ChatGPT Plus Full Account (1 Month)",
+                category: "ai",
+                price: 2020,
+                originalPrice: 2020,
+                image: "assets/chatgpt%20pro.png",
+                shortDesc: "১ মাসের ChatGPT Plus Full Account প্যাকেজ।",
+                fullDesc: "<p>১ মাসের ChatGPT Plus Full Account প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 7,
+                title: "CapCut Premium (1 Month)",
+                category: "apps",
+                price: 75,
+                originalPrice: 75,
+                image: "assets/capcut%20pro%20-%20Copy.png",
+                shortDesc: "১ মাসের CapCut Premium সাবস্ক্রিপশন।",
+                fullDesc: "<p>১ মাসের CapCut Premium সাবস্ক্রিপশন। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 8,
+                title: "CapCut Premium (3 Months)",
+                category: "apps",
+                price: 170,
+                originalPrice: 170,
+                image: "assets/capcut%20pro%20-%20Copy.png",
+                shortDesc: "৩ মাসের CapCut Premium সাবস্ক্রিপশন।",
+                fullDesc: "<p>৩ মাসের CapCut Premium সাবস্ক্রিপশন। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 9,
+                title: "CapCut Premium (1 Year)",
+                category: "apps",
+                price: 540,
+                originalPrice: 540,
+                image: "assets/capcut%20pro%20-%20Copy.png",
+                shortDesc: "১ বছরের CapCut Premium সাবস্ক্রিপশন।",
+                fullDesc: "<p>১ বছরের CapCut Premium সাবস্ক্রিপশন। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 10,
+                title: "YouTube Premium (1 gmail - 1 Month)",
+                category: "entertainment",
+                price: 110,
+                originalPrice: 110,
+                image: "assets/yt-premium-logo%20-%20Copy.avif",
+                shortDesc: "১টি Gmail-এর জন্য ১ মাসের YouTube Premium।",
+                fullDesc: "<p>১টি Gmail-এর জন্য ১ মাসের YouTube Premium। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 11,
+                title: "YouTube Premium (1 gmail - 3 Months)",
+                category: "entertainment",
+                price: 470,
+                originalPrice: 470,
+                image: "assets/yt-premium-logo%20-%20Copy.avif",
+                shortDesc: "১টি Gmail-এর জন্য ৩ মাসের YouTube Premium।",
+                fullDesc: "<p>১টি Gmail-এর জন্য ৩ মাসের YouTube Premium। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 12,
+                title: "Gemini Premium (18 Months)",
+                category: "ai",
+                price: 530,
+                originalPrice: 530,
+                image: "assets/gemini%20pro.jpg",
+                shortDesc: "১৮ মাসের Gemini Premium প্যাকেজ।",
+                fullDesc: "<p>১৮ মাসের Gemini Premium প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 14,
+                title: "Claude Premium (1 Month)",
+                category: "ai",
+                price: 2690,
+                originalPrice: 2690,
+                image: "assets/claude%20Ai.png",
+                shortDesc: "১ মাসের Claude Premium প্যাকেজ।",
+                fullDesc: "<p>১ মাসের Claude Premium প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 15,
+                title: "Eleven Labs Starter Plan (1 Month)",
+                category: "ai",
+                price: 650,
+                originalPrice: 650,
+                image: "assets/eleven%20labs.png",
+                shortDesc: "১ মাসের ElevenLabs Starter Plan।",
+                fullDesc: "<p>১ মাসের ElevenLabs Starter Plan। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 16,
+                title: "Canva Pro (1 Year)",
+                category: "apps",
+                price: 100,
+                originalPrice: 100,
+                image: "assets/cavna%20pro.jpg",
+                shortDesc: "১ বছরের Canva Pro প্যাকেজ।",
+                fullDesc: "<p>১ বছরের Canva Pro প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 17,
+                title: "Canva Pro (2 Years)",
+                category: "apps",
+                price: 190,
+                originalPrice: 190,
+                image: "assets/cavna%20pro.jpg",
+                shortDesc: "২ বছরের Canva Pro প্যাকেজ।",
+                fullDesc: "<p>২ বছরের Canva Pro প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 18,
+                title: "Canva Pro (3 Years)",
+                category: "apps",
+                price: 280,
+                originalPrice: 280,
+                image: "assets/cavna%20pro.jpg",
+                shortDesc: "৩ বছরের Canva Pro প্যাকেজ।",
+                fullDesc: "<p>৩ বছরের Canva Pro প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 19,
+                title: "Higgsfield Premium (1 Month)",
+                category: "ai",
+                price: 490,
+                originalPrice: 490,
+                image: "assets/higgsfield%20ai.jpg",
+                shortDesc: "১ মাসের Higgsfield Premium প্যাকেজ।",
+                fullDesc: "<p>১ মাসের Higgsfield Premium প্যাকেজ। অ্যাক্সেস, মেয়াদ ও ডেলিভারির বিস্তারিত অর্ডারের আগে WhatsApp-এ নিশ্চিত করে নিন।</p>"
+            },
+            {
+                id: 20,
+                title: "গোপাল ভাঁড় ও নাট-বল্টু YouTube Upload Secret Course",
+                category: "youtube",
+                price: 150,
+                originalPrice: null,
+                image: "assets/gopal%20vhar%20course.jpg",
+                shortDesc: "গোপাল ভাঁড় ও নাট-বল্টু ধরনের ভিডিও আইডিয়া, AI thumbnail, editing, SEO ও upload strategy শেখার কোর্স।",
+                fullDesc: "<div class='mb-3'><span class='badge bg-info text-dark'>Beginner Friendly</span> <span class='badge bg-secondary'>YouTube Learning</span></div><p class='lead'>গল্পনির্ভর ও বিনোদনধর্মী YouTube ভিডিও তৈরি করে নিজের content creation journey শুরু করতে চান? এই কোর্সে কনটেন্ট আইডিয়া বাছাই থেকে ভিডিও তৈরি, thumbnail design, SEO এবং publish করার workflow সম্পর্কে ধাপে ধাপে ধারণা পাবেন।</p><h6 class='fw-bold text-info mt-4'>📦 কোর্সে যা যা শিখবেন</h6><ul class='lh-lg'><li>গোপাল ভাঁড় ও নাট-বল্টু ধরনের গল্প/বিনোদনধর্মী ভিডিওর কনটেন্ট পরিকল্পনা</li><li>YouTube Channel তৈরি, প্রাথমিক সেটআপ ও প্রয়োজনীয় কাস্টমাইজেশন</li><li>AI tools ব্যবহার করে আকর্ষণীয় thumbnail তৈরির ধারণা</li><li>ভিডিও editing-এর প্রাথমিক workflow ও প্রয়োজনীয় editing technique</li><li>ভিডিওর title, description, tags ও keyword নিয়ে YouTube SEO</li><li>Trending topic, content research ও audience-এর আগ্রহ বোঝার কৌশল</li><li>ভিডিও upload, publish timing ও ধারাবাহিক content planning</li><li>Watch time, audience retention এবং channel growth-এর মৌলিক ধারণা</li><li>YouTube monetization ও নীতিমালা সম্পর্কে প্রাথমিক গাইডলাইন</li></ul><h6 class='fw-bold text-info mt-4'>🎯 কাদের জন্য উপযোগী?</h6><ul class='lh-lg'><li>নতুন YouTuber ও beginner content creator</li><li>যারা গল্প, animation বা entertainment-style ভিডিও বানাতে চান</li><li>Student, freelancer ও digital marketing-এ আগ্রহী ব্যক্তি</li><li>যারা YouTube upload ও SEO workflow শিখতে চান</li></ul><h6 class='fw-bold text-success mt-4'>✅ সুবিধা</h6><ul class='lh-lg'><li>বাংলায় ধাপে ধাপে শেখার সুযোগ—কোর্সের সরবরাহকৃত কনটেন্ট অনুযায়ী</li><li>কনটেন্ট আইডিয়া থেকে publish পর্যন্ত একটি সাজানো workflow সম্পর্কে ধারণা</li><li>AI ও editing tools কাজে লাগানোর প্রাথমিক ধারণা</li><li>নিজের সময় অনুযায়ী শেখার সুবিধা; delivery format অর্ডারের সময় নিশ্চিত করুন</li></ul><section class='mt-4 p-3 rounded-3 border border-info-subtle' style='background:linear-gradient(145deg,rgba(34,211,238,.08),rgba(124,58,237,.1))'><h6 class='fw-bold text-info mb-2'>📺 গোপাল ভাঁড় ধরনের YouTube Channel-এর উদাহরণ</h6><p class='small text-secondary'>নিচের channel-গুলোকে storytelling ও entertainment content-এর reference হিসেবে দেখতে পারেন। Public tracker-এ পাওয়া subscriber ও total views-এর তথ্য যেখানে পাওয়া গেছে, সেখানে দেওয়া হয়েছে। সংখ্যা সময়ের সঙ্গে বদলায়।</p><div class='row g-2'><div class='col-12'><a class='d-flex justify-content-between align-items-center gap-2 p-3 rounded-3 border border-secondary text-decoration-none' href='https://www.youtube.com/@LOLGopal' target='_blank' rel='noopener'><span><strong>LOL Gopal</strong><br><small class='text-secondary'>YouTube channel দেখুন ↗</small></span><span class='text-end small'><strong>14.3K subscribers</strong><br><span class='text-secondary'>5.9M total views</span></span></a></div><div class='col-12'><a class='d-flex justify-content-between align-items-center gap-2 p-3 rounded-3 border border-secondary text-decoration-none' href='https://www.youtube.com/@GopalBhandShow' target='_blank' rel='noopener'><span><strong>Gopal Bhand Show</strong><br><small class='text-secondary'>YouTube channel দেখুন ↗</small></span><span class='text-end small'><strong>225K subscribers</strong><br><span class='text-secondary'>115.2M total views</span></span></a></div><div class='col-12'><a class='d-flex justify-content-between align-items-center gap-2 p-3 rounded-3 border border-secondary text-decoration-none' href='https://www.youtube.com/@GopalBharComedy-y3k' target='_blank' rel='noopener'><span><strong>Gopal Bhar Comedy</strong><br><small class='text-secondary'>YouTube channel দেখুন ↗</small></span><span class='text-end small text-secondary'>Channel profile ↗</span></a></div><div class='col-12'><a class='d-flex justify-content-between align-items-center gap-2 p-3 rounded-3 border border-secondary text-decoration-none' href='https://www.youtube.com/@GopalBharProMax-b5f' target='_blank' rel='noopener'><span><strong>Gopal Bhar Pro Max</strong><br><small class='text-secondary'>YouTube channel দেখুন ↗</small></span><span class='text-end small text-secondary'>Channel profile ↗</span></a></div><div class='col-12'><a class='d-flex justify-content-between align-items-center gap-2 p-3 rounded-3 border border-secondary text-decoration-none' href='https://www.youtube.com/@GopalBharKiChaturai' target='_blank' rel='noopener'><span><strong>Gopal Bhar Ki Chaturai</strong><br><small class='text-secondary'>YouTube channel দেখুন ↗</small></span><span class='text-end small text-secondary'>Channel profile ↗</span></a></div></div><p class='small text-secondary mt-3 mb-0'>এই পাঁচটি channel monetized এবং গোপাল ভাঁড়/গল্পভিত্তিক entertainment content তৈরি করছে। তাদের channel-এ storytelling, video presentation, editing, thumbnail ও title, SEO এবং নিয়মিত content upload-এর মতো কাজের উদাহরণ দেখা যায়—যে ধরনের workflow ও বিষয় এই কোর্সে শেখানো হয়েছে। তাই এগুলো কোর্সে শেখানো পদ্ধতির বাস্তব উদাহরণ হিসেবে দেখতে পারেন।</p></section>"
+            },
+            {
+                id: 21,
+                title: "মায়াজালের ইউটিউব সিক্রেট কোর্স",
+                category: "youtube",
+                price: 190,
+                originalPrice: null,
+                image: "assets/mayajall.jpg",
+                videoEmbed: '<div class="video-container mb-4"><video class="course-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false"><source src="assets/mayajaal-course-optimized.mp4" type="video/mp4">আপনার ব্রাউজার ভিডিওটি চালাতে পারছে না।</video></div>',
+                shortDesc: "৫৫টি মাস্টারক্লাস, ৬০+ ঘণ্টার গাইডলাইন, PC ও Mobile-এর জন্য ফ্রি CapCut Pro, video making, voiceover, YouTube SEO ও marketing শেখার কোর্স।",
+                fullDesc: "<div class='mb-3'><span class='badge bg-info text-dark'>55 Masterclass Lessons</span> <span class='badge bg-secondary'>60+ Hours Guide</span></div><div class='mb-4'><h6 class='fw-bold text-info mt-4'>🖼️ কোর্সের স্ক্রিনশট ও প্রিভিউ</h6><p class='small text-secondary'>কোর্সের ভেতরের কনটেন্টের নমুনা দেখতে নিচের ছবিগুলো দেখুন।</p><div class='row g-3'><div class='col-12'><img src='https://raw.githubusercontent.com/ffserviceshub/one-digital/main/assets/mayajall%20course%20ss1.png' alt='মায়াজাল YouTube course screenshot 1' class='img-fluid rounded border border-secondary w-100' loading='lazy'></div><div class='col-12'><img src='https://raw.githubusercontent.com/ffserviceshub/one-digital/main/assets/mayajall%20course%20ss2.png' alt='মায়াজাল YouTube course screenshot 2' class='img-fluid rounded border border-secondary w-100' loading='lazy'></div></div></div><p class='lead'>YouTube-এ নিজের content creation journey শুরু করতে বা আরও পরিকল্পিতভাবে ভিডিও তৈরি শিখতে চান? মায়াজালের এই কোর্সে রহস্যময় ও তথ্যবহুল ভিডিওর ধারণা, script ও content planning, voiceover, editing, SEO এবং video marketing-এর বিভিন্ন ধাপ সম্পর্কে শেখার উপকরণ রয়েছে।</p><h6 class='fw-bold text-info mt-4'>📚 কোর্সে যা যা থাকছে</h6><ul class='lh-lg'><li><strong>৫৫টি Masterclass Video Lesson:</strong> বিষয়ভিত্তিক ভিডিও লেসনের সংগ্রহ</li><li><strong>৬০ ঘণ্টার বেশি Practical Guideline:</strong> বিস্তারিত শেখার উপকরণ ও workflow</li><li><strong>ফ্রি CapCut Pro (PC ও Mobile):</strong> কম্পিউটার এবং Android/iPhone—দুই ধরনের ডিভাইসেই CapCut Pro ব্যবহার করার জন্য ফ্রি রিসোর্স।<li><strong>Mystery Video Making:</strong> রহস্যময়, তথ্যবহুল ও আকর্ষণীয় ভিডিওর presentation technique</li><li><strong>Voiceover:</strong> voiceover তৈরি, recording ও editing-এর ধারণা</li><li><strong>Channel Creation:</strong> YouTube channel তৈরি ও প্রাথমিক setup</li><li><strong>YouTube SEO:</strong> title, description, keyword ও video optimization</li><li><strong>Content Research:</strong> topic research, script planning ও content strategy</li><li><strong>Copyright-free Resources:</strong> ব্যবহারযোগ্য stock footage ও background music খোঁজার নির্দেশনা</li><li><strong>Audience Retention:</strong> watch time ও দর্শকের মনোযোগ ধরে রাখার কৌশল</li><li><strong>Monetization:</strong> YouTube monetization-এর শর্ত ও প্রস্তুতি সম্পর্কে ধারণা</li><li><strong>YouTube Automation:</strong> automation ও cash-cow channel workflow-এর প্রাথমিক ধারণা</li></ul><h6 class='fw-bold text-info mt-4'>🎯 কোর্স শেষে যে দক্ষতাগুলো অনুশীলন করতে পারবেন</h6><ul class='lh-lg'><li>নিজের channel-এর niche ও content direction পরিকল্পনা</li><li>ভিডিওর idea, research ও script সাজানো</li><li>voiceover এবং editing workflow তৈরি</li><li>SEO-friendly title, description ও thumbnail পরিকল্পনা</li><li>ভিডিও publish ও performance পর্যবেক্ষণের মৌলিক পদ্ধতি</li></ul><h6 class='fw-bold text-success mt-4'>✅ সুবিধা</h6><ul class='lh-lg'><li>এক জায়গায় একাধিক বিষয়ভিত্তিক lesson ও practical guideline</li><li>beginner থেকে ধাপে ধাপে শেখার উপযোগী বিষয়বিন্যাস</li><li>নিজের সুবিধামতো সময়ে lesson দেখার সুযোগ—প্রদত্ত access-এর শর্ত সাপেক্ষে</li><li>ভিডিও তৈরির বিভিন্ন ধাপ সম্পর্কে সমন্বিত ধারণা</li><li>মোবাইল বা কম্পিউটারে শেখার সুযোগ—ডেলিভারি ফরম্যাট ও compatibility সাপেক্ষে</li></ul>"
+            },
+            {
+                id: 22,
+                title: "PC Software Combo Pack (অল-ইন-ওয়ান)",
+                category: "software",
+                price: 260,
+                originalPrice: null,
+                image: "assets/premium%20software.jpg",
+                shortDesc: "Windows, Microsoft Office, Graphics Design, Video Editing ও প্রয়োজনীয় utility resources-এর কালেকশন।",
+                fullDesc: "<div class='mb-3'><span class='badge bg-info text-dark'>All-in-One Collection</span> <span class='badge bg-secondary'>২৬টি Main Folder</span> <span class='badge bg-success'>PC Software Resources</span></div><p class='lead'>Accounting, office work, graphics design, video editing, education, security ও PC maintenance—বিভিন্ন কাজের software এবং প্রয়োজনীয় resource এক জায়গায় সাজানো একটি collection। নিচে প্যাকেজের প্রধান folder ও Adobe Software folder-এর ভেতরের তালিকা দেওয়া হলো।</p><h6 class='fw-bold text-info mt-4'>📂 প্যাকেজের ২৬টি প্রধান ফোল্ডার</h6><div class='row g-2'><div class='col-12 col-md-6'><ol class='lh-lg mb-0'><li>Accounting &amp; Business</li><li>Adobe Software</li><li>Antivirus &amp; Security</li><li>Audio Editing Software</li><li>Autodesk</li><li>Bijoy Software</li><li>Browsers</li><li>CD DVD ISO Burning Software</li><li>Data Recovery &amp; File Repair</li><li>Download Manager</li><li>Filmora 14 (2025)</li><li>Image &amp; Multimedia</li><li>Important &amp; Helpful Tools</li></ol></div><div class='col-12 col-md-6'><ol class='lh-lg mb-0' start='14'><li>Kids &amp; Education</li><li>Messaging &amp; Video Conferencing</li><li>Microsoft Office</li><li>One Click Control &amp; Fix Tools</li><li>Online File Storage</li><li>Others Office &amp; Documents</li><li>PC Driver Setup</li><li>PC Games</li><li>PC Maintenance Video Tutorial</li><li>Portable Softwares</li><li>Excel 1000+ Templates &amp; Video Class Download Link</li><li>Screen Recorder</li><li>System Error &amp; Problem FIX</li></ol></div></div><h6 class='fw-bold text-info mt-4'>🎨 Adobe Software ফোল্ডারের ভিতরে</h6><div class='p-3 rounded-3 border border-secondary' style='background:rgba(148,163,184,.06)'><div class='row g-2'><div class='col-12 col-md-6'><ol class='lh-lg mb-0'><li>Adobe Acrobat</li><li>Adobe After Effects</li><li>Adobe Audition</li><li>Adobe Illustrator</li><li>Adobe Lightroom</li></ol></div><div class='col-12 col-md-6'><ol class='lh-lg mb-0' start='6'><li>Adobe Master Collection 2020</li><li>Adobe Master Collection 2025</li><li>Adobe Photoshop</li><li>Adobe Premiere Pro</li><li>Adobe XD</li></ol></div></div></div><h6 class='fw-bold text-info mt-4'>🎯 কারা ব্যবহার করতে পারবেন?</h6><ul class='lh-lg'><li>Student, teacher ও সাধারণ PC user</li><li>Freelancer, graphic designer ও video editor</li><li>Office, accounting ও business-এর কাজে software প্রয়োজন এমন ব্যবহারকারী</li><li>যারা PC maintenance, driver, file recovery ও প্রয়োজনীয় utility খুঁজছেন</li></ul><h6 class='fw-bold text-success mt-4'>✅ প্যাকেজের সুবিধা</h6><ul class='lh-lg'><li>বিভিন্ন কাজের software category এক জায়গায় গুছানো</li><li>Adobe-এর জনপ্রিয় design, photo ও video editing software-এর আলাদা collection</li><li>Office, Excel template, education ও business-related resource</li><li>PC driver, maintenance tutorial ও system troubleshooting tools</li><li>Portable tools এবং প্রয়োজনীয় utility খুঁজে পাওয়া সহজ</li></ul><p class='small text-secondary mt-3 mb-0'>নোট: তালিকাটি প্যাকেজের folder structure অনুযায়ী। প্রতিটি folder-এর সব version বা software প্রতিটি PC-তে compatible হবে—এমন নিশ্চয়তা নয়। নির্দিষ্ট installer/version এবং প্রয়োজনীয় license অর্ডারের আগে WhatsApp-এ জেনে নিন।</p>"
+            }
+        ,
+            {
+                id: 23,
+                title: "Windows 8.1/10/11 Pro Lifetime Key",
+                category: "software",
+                price: 170,
+                originalPrice: null,
+                image: "assets/win%20pro.jpg",
+                shortDesc: "Windows 8.1, Windows 10 ও Windows 11 Pro edition-এর জন্য ডিজিটাল Lifetime Product Key।",
+                fullDesc: "<h5 class='fw-bold text-info mb-3'>🔑 Windows Pro Lifetime Activation Key</h5><p>Windows-এর উপযুক্ত Pro edition অ্যাক্টিভেট করার জন্য ডিজিটাল Product Key। অর্ডারের আগে আপনার কম্পিউটারে ইনস্টল করা Windows version ও edition যাচাই করে নিন।</p><div class='alert alert-info py-2'><strong>💰 অফার মূল্য: ৳১৭০</strong><br><small>এটি একবারের মূল্য; একই প্রোডাক্টের জন্য আলাদা দ্বিতীয় ৳১৭০ চার্জ নয়।</small></div><h6 class='fw-bold mt-3'>📦 প্যাকেজের বিস্তারিত</h6><ul class='lh-lg'><li><strong>সমর্থিত Edition:</strong> Windows 8.1 Pro, Windows 10 Pro এবং Windows 11 Pro (কীটির নির্দিষ্ট compatibility সাপেক্ষে)</li><li><strong>Product Type:</strong> Digital activation key</li><li><strong>Activation:</strong> Windows-এর Settings থেকে Product Key পরিবর্তন/অ্যাক্টিভেশনের মাধ্যমে</li><li><strong>Delivery:</strong> পেমেন্ট নিশ্চিত হওয়ার পর ডিজিটাল Key ও প্রয়োজনীয় নির্দেশনা</li><li><strong>ব্যবহার:</strong> সংশ্লিষ্ট Windows edition-এর সঙ্গে মিল থাকা আবশ্যক</li><li><strong>সহায়তা:</strong> Key কাজ না করলে error message বা activation status জানিয়ে WhatsApp-এ যোগাযোগ করুন</li></ul><h6 class='fw-bold text-info mt-3'>✨ Windows Pro ব্যবহার করার সুবিধা</h6><ul class='lh-lg'><li><strong>Advanced Security:</strong> সমর্থিত ডিভাইসে BitLocker Drive Encryption দিয়ে drive-এর data সুরক্ষার সুবিধা</li><li><strong>Remote Desktop:</strong> Pro edition-এ PC-তে দূর থেকে সংযোগ গ্রহণের সুবিধা</li><li><strong>Hyper-V:</strong> supported hardware ও Windows version-এ virtual machine চালানোর সুবিধা</li><li><strong>Group Policy:</strong> advanced system ও user settings নিয়ন্ত্রণের সুবিধা</li><li><strong>Business Features:</strong> business network ও domain-related management features ব্যবহারের সুযোগ</li><li><strong>একবার Activation:</strong> সঠিক edition ও বৈধ license terms অনুযায়ী activate হলে বারবার product key দিতে হয় না</li></ul><p class='small text-secondary'>সব feature প্রতিটি PC বা Windows version-এ নাও থাকতে পারে। Hardware, edition, update ও license type অনুযায়ী সুবিধা ভিন্ন হয়।</p><h6 class='fw-bold mt-3'>⚙️ কেনার আগে যা যাচাই করবেন</h6><ol class='lh-lg'><li>Settings → System → About অথবা Settings → Update & Security → Activation থেকে Windows edition দেখুন।</li><li>আপনার Windows edition অবশ্যই Pro হতে হবে; Home edition-এর জন্য এই key উপযুক্ত নয়।</li><li>অর্ডারের আগে key-এর license type, region restriction এবং transfer policy নিশ্চিত করে নিন।</li></ol><div class='alert alert-warning py-2 mb-0'><strong>⚠️ গুরুত্বপূর্ণ:</strong> “Lifetime” বলতে লাইসেন্সের শর্ত অনুযায়ী দীর্ঘমেয়াদি activation বোঝায়; motherboard পরিবর্তন, hardware upgrade, region restriction বা key-এর license type অনুযায়ী পুনরায় activation-এর নিয়ম ভিন্ন হতে পারে। Microsoft-এর সব Windows version-এর support status এক নয়। অর্ডারের আগে আপনার নির্দিষ্ট Windows version-এর compatibility ও লাইসেন্সের বৈধতা নিশ্চিত করুন।</div>"
+            }
+        ];
 
         const container = document.getElementById('courseContainer');
         const searchInput = document.getElementById('searchInput');
-        const filterContainer = document.getElementById('categoryFilters');
+        const filterBtns = document.querySelectorAll('.filter-btn');
 
 
         // Highlight the five requested best-selling products near the top of the storefront.
         function renderFeaturedProducts() {
-            const featuredIds = [18, 19, 20, 21, 2];
+            const featuredIds = [19, 20, 21, 22, 3];
             const featuredContainer = document.getElementById('featuredProducts');
             if (!featuredContainer) return;
             featuredContainer.innerHTML = '';
             featuredIds.forEach((id) => {
-                const course = courses.find(item => Number(item.sort_order) === id);
+                const course = courses.find(item => item.id === id);
                 if (!course) return;
                 const card = document.createElement('div');
                 card.className = 'col-6 col-md-4 col-lg';
@@ -583,7 +799,7 @@
                                 <span class="featured-type">TOP PICK</span>
                             </div>
                             <div class="featured-actions">
-                                <button class="btn btn-outline-info" onclick="openDetails('${course.id}')">বিস্তারিত</button>
+                                <button class="btn btn-outline-info" onclick="openDetails(${course.id})">বিস্তারিত</button>
                                 <a class="btn btn-whatsapp" href="${getWhatsappLink(course.title, course.price)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> অর্ডার</a>
                             </div>
                         </div>
@@ -601,8 +817,14 @@
                 return;
             }
 
-            const categoryOrder = categories.filter(c => c.is_active).sort((a,b) => a.sort_order-b.sort_order).map(c => c.slug);
-            const categoryNames = Object.fromEntries(categories.map(c => [c.slug, c.name]));
+            const categoryOrder = ['software', 'youtube', 'ai', 'apps', 'entertainment'];
+            const categoryNames = {
+                ai: 'AI সাবস্ক্রিপশন',
+                apps: 'Creative & Editing Apps',
+                entertainment: 'Entertainment',
+                software: 'PC Software & License',
+                youtube: 'YouTube Courses'
+            };
 
             categoryOrder.forEach((category) => {
                 const items = courseList.filter(course => course.category === category);
@@ -639,7 +861,7 @@
                                     ${course.originalPrice > course.price ? `<span class="original-price">৳${course.originalPrice}</span>` : ""}
                                 </div>
                                 <div class="shop-product-actions">
-                                    <button class="btn btn-outline-info btn-sm" onclick="openDetails('${course.id}')">বিস্তারিত</button>
+                                    <button class="btn btn-outline-info btn-sm" onclick="openDetails(${course.id})">বিস্তারিত</button>
                                     <a href="${getWhatsappLink(course.title, course.price)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
                                         <i class="fa-brands fa-whatsapp me-1"></i>অর্ডার
                                     </a>
@@ -684,55 +906,30 @@
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
                 const text = e.target.value.toLowerCase();
-                const filtered = courses.filter(c => (activeCategory === 'all' || c.category === activeCategory) && (c.title.toLowerCase().includes(text) || (c.shortDesc || '').toLowerCase().includes(text)));
+                const filtered = courses.filter(c => c.title.toLowerCase().includes(text) || c.shortDesc.toLowerCase().includes(text));
                 renderCourses(filtered);
             });
         }
 
-        // Category filters are generated from admin-managed categories.
-        function renderCategoryFilters() {
-            filterContainer.innerHTML = '<button class="btn btn-sm btn-info filter-btn active" data-category="all">সব সার্ভিস</button>';
-            categories.filter(c => c.is_active).sort((a,b) => a.sort_order-b.sort_order).forEach(category => {
-                const button = document.createElement('button');
-                button.className = 'btn btn-sm btn-outline-info filter-btn';
-                button.dataset.category = category.slug;
-                button.textContent = category.name;
-                filterContainer.appendChild(button);
-            });
-            filterContainer.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
-                activeCategory = btn.dataset.category;
-                filterContainer.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.toggle('btn-info', b === btn);
-                    b.classList.toggle('active', b === btn);
-                    b.classList.toggle('btn-outline-info', b !== btn);
+        // Category Filter Buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('btn-info', 'active');
+                    b.classList.add('btn-outline-info');
                 });
-                const text = (searchInput?.value || '').toLowerCase();
-                renderCourses(courses.filter(c => (activeCategory === 'all' || c.category === activeCategory) &&
-                    (c.title.toLowerCase().includes(text) || (c.shortDesc || '').toLowerCase().includes(text))));
-            }));
-        }
+                btn.classList.remove('btn-outline-info');
+                btn.classList.add('btn-info', 'active');
 
-        async function loadCatalogue() {
-            const [categoryResult, productResult] = await Promise.all([
-                db.from('od_categories').select('*').eq('is_active', true).order('sort_order'),
-                db.from('od_products').select('*').eq('is_active', true).order('sort_order')
-            ]);
-            if (categoryResult.error || productResult.error) {
-                document.getElementById('courseContainer').innerHTML = '<div class="col-12 text-center text-warning py-5">প্রোডাক্ট লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
-                console.error(categoryResult.error || productResult.error);
-                return;
-            }
-            categories = categoryResult.data || [];
-            courses = (productResult.data || []).map(p => ({
-                id:p.id,title:p.title,category:p.category_slug,price:Number(p.price),
-                originalPrice:p.original_price === null ? null : Number(p.original_price),
-                image:p.image,shortDesc:p.short_desc || '',fullDesc:p.full_desc || '',
-                videoEmbed:p.video_embed || '',sort_order:p.sort_order
-            }));
-            renderCategoryFilters();
-            renderFeaturedProducts();
-            renderCourses(courses);
-        }
+                const cat = btn.getAttribute('data-category');
+                if (cat === 'all') {
+                    renderCourses(courses);
+                } else {
+                    const filtered = courses.filter(c => c.category === cat);
+                    renderCourses(filtered);
+                }
+            });
+        });
 
 
         // Best-effort deterrents only; these do not provide DRM or prevent network-level downloads.
@@ -745,7 +942,8 @@
         });
 
         // Initial Execution
-        loadCatalogue();
+        renderFeaturedProducts();
+        renderCourses(courses);
     </script>
     <script src="assets/advanced-effects.js" defer></script>
 </body>
